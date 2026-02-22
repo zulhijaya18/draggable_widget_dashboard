@@ -12,10 +12,9 @@ interface WidgetRendererProps {
   id: string;
   type: WidgetType;
   title: string;
-  dragHandleClass?: string;
 }
 
-const WidgetRenderer: React.FC<WidgetRendererProps> = ({ id, type, title, dragHandleClass }) => {
+const WidgetRenderer: React.FC<WidgetRendererProps> = ({ id, type, title }) => {
   const renderContent = () => {
     switch (type) {
       case WIDGET_TYPES.PROFILE:
@@ -34,7 +33,7 @@ const WidgetRenderer: React.FC<WidgetRendererProps> = ({ id, type, title, dragHa
   };
 
   return (
-    <BaseWidget id={id} title={title} dragHandleClass={dragHandleClass}>
+    <BaseWidget id={id} title={title}>
       {renderContent()}
     </BaseWidget>
   );

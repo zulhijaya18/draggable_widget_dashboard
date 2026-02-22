@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { Layout } from 'react-grid-layout';
 import { loadFromStorage, saveToStorage } from '../utils/storage';
-import { WidgetType, WIDGET_TYPES } from '../constants/widgetTypes';
+import { WidgetType, WIDGET_TYPES, WIDGET_DEFAULTS } from '../constants/widgetTypes';
 
 export interface WidgetInstance {
   id: string;
@@ -31,8 +31,8 @@ const DEFAULT_WIDGETS: WidgetInstance[] = [
 
 const DEFAULT_LAYOUTS: any = {
   lg: [
-    { i: '1', x: 0, y: 0, w: 4, h: 6 },
-    { i: '2', x: 4, y: 0, w: 4, h: 6 },
+    { i: '1', x: 0, y: 0, w: 4, h: 8 },
+    { i: '2', x: 4, y: 0, w: 4, h: 8 },
   ],
 };
 
@@ -62,8 +62,19 @@ export const DashboardProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     };
     setWidgets((prev) => [...prev, newWidget]);
     
-    // Layout will be automatically handled by react-grid-layout if not provided,
-    // but we can initialize it here if wanted.
+    // Add default layout for the new widget
+    const defaults = WIDGET_DEFAULTS[type];
+    setLayouts((prev: any) => {
+      const newLayouts = { ...prev };
+      Object.keys(newLayouts).forEach((key) => {
+        const currentLayout = newLayouts[key] || [];
+        newLayouts[key] = [
+          ...currentLayout,
+          { i: id, x: 0, y: Infinity, w: defaults.w, h: defaults.h }
+        ];
+      });
+      return newLayouts;
+    });
   }, []);
 
   const removeWidget = useCallback((id: string) => {

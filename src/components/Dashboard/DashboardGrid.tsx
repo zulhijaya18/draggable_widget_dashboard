@@ -25,6 +25,7 @@ const DashboardGrid: React.FC = () => {
         rowHeight={ROW_HEIGHT}
         margin={MARGIN}
         draggableHandle=".drag-handle"
+        draggableCancel="button, .no-drag"
         isDraggable={isEditMode}
         isResizable={isEditMode}
         onLayoutChange={onLayoutChange}
@@ -35,7 +36,6 @@ const DashboardGrid: React.FC = () => {
               id={widget.id} 
               type={widget.type} 
               title={widget.title} 
-              dragHandleClass="drag-handle"
             />
           </div>
         ))}

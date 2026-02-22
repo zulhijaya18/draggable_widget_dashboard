@@ -26,3 +26,11 @@ export const COLS = {
 
 export const ROW_HEIGHT = 30;
 export const MARGIN: [number, number] = [16, 16];
+
+export const WIDGET_DEFAULTS = {
+    [WIDGET_TYPES.PROFILE]: { w: 4, h: 8 },
+    [WIDGET_TYPES.NOTES]: { w: 4, h: 8 },
+    [WIDGET_TYPES.DRIVE]: { w: 6, h: 8 },
+    [WIDGET_TYPES.CHART]: { w: 6, h: 8 },
+    [WIDGET_TYPES.TEXT]: { w: 4, h: 6 },
+};
