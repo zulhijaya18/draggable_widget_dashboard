@@ -1,4 +1,5 @@
 export const saveToStorage = (key: string, value: any) => {
+    console.log(key, value);
     try {
         localStorage.setItem(key, JSON.stringify(value));
     } catch (error) {

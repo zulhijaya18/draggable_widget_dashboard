@@ -93,6 +93,7 @@ export const DashboardProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   }, []);
 
   const updateLayout = useCallback((currentLayout: Layout[], allLayouts: { [key: string]: Layout[] }) => {
+    console.log(allLayouts);
     setLayouts(allLayouts);
   }, []);
 

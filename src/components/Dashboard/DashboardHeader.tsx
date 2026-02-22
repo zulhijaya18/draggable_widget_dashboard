@@ -13,11 +13,11 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = ({ onAddWidget }) => {
   return (
     <header className="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-gray-200 px-6 py-4 flex items-center justify-between">
       <div className="flex items-center gap-3">
-        <div className="p-2 bg-blue-600 rounded-lg">
+        {/* <div className="p-2 bg-blue-600 rounded-lg">
           <LayoutDashboard className="w-6 h-6 text-white" />
-        </div>
+        </div> */}
         <h1 className="text-xl font-bold text-gray-900 tracking-tight">
-          My Workspace
+          Dashboard
         </h1>
       </div>
 
